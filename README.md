@@ -68,6 +68,16 @@ Employee IDs must match the pattern E followed by three digits. Monthly salary m
 
 The client tests valid employee retrieval, salary calculation, resource reading, invalid employee IDs, missing employee records, and negative salary values.
 
+## ScreenShots
+
+<img width="1915" height="937" alt="screenshot-2026-12-11-161208" src="https://github.com/user-attachments/assets/64335789-d09c-49f3-9bf6-87c516877247" />
+<img width="1920" height="972" alt="screenshot-2026-12-11-161232" src="https://github.com/user-attachments/assets/df170f94-042c-4ef1-9496-f1ff6ac1bb7f" />
+<img width="1920" height="972" alt="screenshot-2026-12-11-161436" src="https://github.com/user-attachments/assets/4d1bef54-374b-4566-9b7c-86e349d632a7" />
+<img width="1920" height="972" alt="screenshot-2026-12-11-161509" src="https://github.com/user-attachments/assets/17e1a245-3664-4661-80a4-ddf87e57dad5" />
+<img width="1920" height="972" alt="screenshot-2026-12-11-161526" src="https://github.com/user-attachments/assets/e50b512d-bfa2-444d-8add-36d5b2cdc793" />
+<img width="1920" height="972" alt="screenshot-2026-12-11-161538" src="https://github.com/user-attachments/assets/bf5761c8-08b3-40c7-a068-37e36969ce76" />
+
+
 Run the client to execute the tests.
 
 ## Execution Evidence
