@@ -1,0 +1,137 @@
+2026-12-11 15:11:46,688 | INFO | Starting MCP client
+2026-12-11 15:11:47,161 | INFO | Connected to server: Employee Management Server
+2026-12-11 15:11:47,161 | INFO | Protocol version: 2025-11-25
+2026-12-11 15:11:47,161 | INFO | Discovering tools
+2026-12-11 15:11:47,166 | INFO | Tool: get_employee
+2026-12-11 15:11:47,166 | INFO | Description: Retrieve employee details using an employee ID.
+2026-12-11 15:11:47,166 | INFO | Input schema:
+{
+  "properties": {
+    "employee_id": {
+      "description": "Employee ID, for example E101",
+      "pattern": "^[a-zA-Z0-9]+$",
+      "title": "Employee Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id"
+  ],
+  "title": "get_employeeArguments",
+  "type": "object"
+}
+2026-12-11 15:11:47,166 | INFO | Tool: calculate_annual_salary
+2026-12-11 15:11:47,166 | INFO | Description: Calculate annual salary using monthly salary.
+2026-12-11 15:11:47,166 | INFO | Input schema:
+{
+  "properties": {
+    "monthly_salary": {
+      "description": "Monthly Salary in INR",
+      "exclusiveMinimum": 0,
+      "title": "Monthly Salary",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "monthly_salary"
+  ],
+  "title": "calculate_annual_salaryArguments",
+  "type": "object"
+}
+2026-12-11 15:11:47,166 | INFO | Discovering resources
+2026-12-11 15:11:47,170 | INFO | Resource: employee_directory | URI: employee://directory
+2026-12-11 15:11:47,170 | INFO | Resource: company_policy | URI: company://policy
+2026-12-11 15:11:47,173 | INFO | Resource template: employee://details/{employee_id}
+2026-12-11 15:11:47,173 | INFO | Calling tool: get_employee
+2026-12-11 15:11:47,173 | INFO | Arguments: {'employee_id': 'E101'}
+2026-12-11 15:11:47,226 | INFO | Result:
+{
+  "employee_id": "E101",
+  "name": "vishesh",
+  "department": "Engineering",
+  "monthly_salary": 50000,
+  "leave_balance": 12
+}
+2026-12-11 15:11:47,226 | INFO | Tool execution successful
+2026-12-11 15:11:47,226 | INFO | Calling tool: calculate_annual_salary
+2026-12-11 15:11:47,226 | INFO | Arguments: {'monthly_salary': 50000}
+2026-12-11 15:11:47,230 | INFO | Result:
+{
+  "monthly_salary": 50000,
+  "annual_salary": 600000,
+  "currency": "INR"
+}
+2026-12-11 15:11:47,230 | INFO | Tool execution successful
+2026-12-11 15:11:47,230 | INFO | Reading resource: company://policy
+2026-12-11 15:11:47,249 | INFO | Resource content:
+{
+  "company_name": "TechNova Solutions",
+  "working_days": "Monday to Friday",
+  "working_hours": "9 AM to 6 PM",
+  "annual_paid_leaves": 24,
+  "notice_period": "30 days"
+}
+2026-12-11 15:11:47,249 | INFO | Reading resource: employee://directory
+2026-12-11 15:11:47,269 | INFO | Resource content:
+{
+  "E101": {
+    "name": "vishesh",
+    "department": "Engineering",
+    "monthly_salary": 50000,
+    "leave_balance": 12
+  },
+  "E102": {
+    "name": "nirmit",
+    "department": "Doctor",
+    "monthly_salary": 5000000,
+    "leave_balance": 16
+  },
+  "E103": {
+    "name": "priyank",
+    "department": "sales",
+    "monthly_salary": 30000,
+    "leave_balance": 5
+  },
+  "E104": {
+    "name": "yug",
+    "department": "Data Engineering",
+    "monthly_salary": 600000,
+    "leave_balance": 10
+  },
+  "E105": {
+    "name": "brinda",
+    "department": "Business Development",
+    "monthly_salary": 250000,
+    "leave_balance": 13
+  }
+}
+2026-12-11 15:11:47,269 | INFO | Reading resource: employee://details/E102
+2026-12-11 15:11:47,288 | INFO | Resource content:
+{
+  "employee_id": "E102",
+  "name": "nirmit",
+  "department": "Doctor",
+  "monthly_salary": 5000000,
+  "leave_balance": 16
+}
+2026-12-11 15:11:47,288 | INFO | Testing invalid employee ID
+2026-12-11 15:11:47,288 | INFO | Calling tool: get_employee
+2026-12-11 15:11:47,288 | INFO | Arguments: {'employee_id': 'ABC'}
+2026-12-11 15:11:47,309 | INFO | Result: Error executing tool get_employee: Requested resource not found: /employees/ABC
+2026-12-11 15:11:47,309 | ERROR | Tool execution failed
+2026-12-11 15:11:47,309 | INFO | Testing non-existing employee
+2026-12-11 15:11:47,309 | INFO | Calling tool: get_employee
+2026-12-11 15:11:47,309 | INFO | Arguments: {'employee_id': 'E999'}
+2026-12-11 15:11:47,327 | INFO | Result: Error executing tool get_employee: Requested resource not found: /employees/E999
+2026-12-11 15:11:47,327 | ERROR | Tool execution failed
+2026-12-11 15:11:47,327 | INFO | Testing invalid salary
+2026-12-11 15:11:47,327 | INFO | Calling tool: calculate_annual_salary
+2026-12-11 15:11:47,327 | INFO | Arguments: {'monthly_salary': -5000}
+2026-12-11 15:11:47,329 | INFO | Result: Error executing tool calculate_annual_salary: 1 validation error for calculate_annual_salaryArguments
+monthly_salary
+  Input should be greater than 0 [type=greater_than, input_value=-5000, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/greater_than
+2026-12-11 15:11:47,330 | ERROR | Tool execution failed
+2026-12-11 15:11:47,330 | INFO | All test cases passed
+2026-12-11 15:11:47,416 | INFO | MCP connection closed
+2026-12-11 15:11:47,416 | INFO | Execution log saved to: /home/kevit/Documents/Exercise-P8-MCP/logs/tool_call.log
